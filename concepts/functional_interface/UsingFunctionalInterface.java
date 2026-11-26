@@ -8,7 +8,7 @@ import java.util.function.Function;
  * UsingFunctionalInterface.
  * Complex uses with user defined functional interfaces and its body through lambda
  */
-public class UsingFunctionalInterface {
+public class UsingFunctionalInterface implements Companion{
 
     /**
      *
@@ -161,6 +161,53 @@ public class UsingFunctionalInterface {
      */
     public static double computeAverage(int[] elems, AverageOperation operation) {
         return operation.average(elems);
+    }
+
+    /**
+     * Implement from Ally interface
+     * @see concepts.functional_interface.Ally#doSomething(java.lang.String)
+     */
+    @Override
+    public void doSomething(String x) {
+        System.out.println("Doing something...");
+    }
+
+    /**
+     * Implement from Companion interface.
+     * @see concepts.functional_interface.Companion#saySomething(java.lang.String)
+     */
+    @Override
+    public void saySomething(String y) {
+        // In here, we invoke the parent interface, Ally, using the doSomething() method
+        Ally al = (x) -> System.out.println(x);
+        al.doSomething(y);
+        // Output:
+        // y
+        // Doing something
+
+        System.out.println("Saying something...");
+
+        // Final output:
+        // y
+        // Doing something
+        // Saying something
+    }
+
+    /**
+     * Implement from Companion interface
+     * @see concepts.functional_interface.Companion#seeSomething(java.lang.String)
+     */
+    @Override
+    public void seeSomething(String z) {
+        Ally al = (x) -> System.out.println(x);
+        al.doSomething(z);
+
+        System.out.println("Seeing something");
+
+        // Final output:
+        // z
+        // Doing something
+        // Saying something
     }
 
     /**
