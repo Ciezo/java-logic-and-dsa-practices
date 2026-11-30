@@ -1,7 +1,9 @@
 package concepts.functional_interface;
 
+import java.io.PrintStream;
 import java.util.function.Consumer;
 import java.util.function.Function;
+import java.util.function.Predicate;
 
 /**
  *
@@ -210,6 +212,15 @@ public class UsingFunctionalInterface implements Companion{
         // Saying something
     }
 
+    public static void performUserLogging(User user) {
+        Consumer<User> consumer = (u) -> {
+            System.out.println(u.firstName());
+            System.out.println(u.lastName());
+            System.out.println(u.email());
+        };
+        consumer.accept(user);
+    }
+
     /**
      * Main entry application
      * @param args
@@ -273,6 +284,21 @@ public class UsingFunctionalInterface implements Companion{
 
         System.out.println("Result 3 (Average): " + result3);
         System.out.println("Result 4 (Average): " + result4);
+
+        Predicate<String> isInputInt = (x) -> {
+            boolean flag = false;
+            try {
+                Integer.parseInt(x);
+                flag = true;
+            } catch (NumberFormatException e) {
+                System.err.println("Cannot parse given input. Reason: " + e.getMessage());
+            }
+            return flag;
+        };
+        boolean result5 = isInputInt.test("1");
+        boolean result6 = isInputInt.test("hello");
+        System.out.println("Result 5 (Predicate): " + result5);
+        System.out.println("Result 6 (Predicate): " + result6);
     }
 
 }
